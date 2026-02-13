@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day & Birthday Samlin! 💕🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            cursor: default;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #ff0080);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .name {
+            font-size: 2.5em;
+            color: #d63384;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .name:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .date-info {
+            font-size: 1.3em;
+            color: #555;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .age {
+            font-size: 2em;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .message {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f7 100%);
+            border-radius: 15px;
+            border-left: 5px solid #ff0080;
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 6s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        .balloons-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            font-size: 40px;
+            animation: rise 8s infinite;
+            opacity: 0;
+        }
+
+        @keyframes rise {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) translateX(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) translateX(50px);
+            }
+        }
+
+        .btn-container {
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #ff0080, #ff8c00);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 0, 128, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 0, 128, 0.6);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .cake {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .special-day {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Hidden surprise modal */
+        .surprise-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .surprise-content {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .surprise-content h2 {
+            font-size: 2.5em;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .surprise-content p {
+            font-size: 1.3em;
+            color: #fff;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            padding: 10px 30px;
+            font-size: 1.1em;
+            background: white;
+            color: #ff0080;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Secret treasure box */
+        .treasure-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 50px;
+            cursor: pointer;
+            animation: wiggle 2s infinite;
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+
+        .treasure-box:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        /* Hidden love notes */
+        .love-note {
+            position: fixed;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 300px;
+            display: none;
+            z-index: 999;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .click-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.2em;
+            color: #ff0080;
+            font-weight: bold;
+            display: none;
+            z-index: 100;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            .name { font-size: 1.8em; }
+            .message { font-size: 1em; }
+            .treasure-box { font-size: 35px; bottom: 10px; right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    <div class="balloons-container" id="balloonsContainer"></div>
+    <div class="click-counter" id="clickCounter">💝 Clicks: 0</div>
+
+    <!-- Hidden Treasure Box -->
+    <div class="treasure-box" id="treasureBox" title="Click me for a surprise!">🎁</div>
+
+    <div class="container">
+        <h1>💕 Happy Valentine's Day! 💕</h1>
+        <div class="cake" id="cake" title="Click the cake!">🎂</div>
+        <h1>🎉 Happy Birthday! 🎉</h1>
+        
+        <div class="name" id="nameElement" title="Click my name!">Samlin Abi</div>
+        
+        <div class="special-day">
+            ✨ Double Celebration Day! ✨
+        </div>
+        
+        <div class="date-info">
+            Born: February 14, 2002
+        </div>
+        
+        <div class="age">
+            🎈 Turning 23! 🎈
+        </div>
+        
+        <div class="message">
+            On this special day, you get to celebrate both love and life! 💖<br><br>
+            
+            Your birthday falling on Valentine's Day makes you extra special. 
+            You bring joy, love, and happiness wherever you go. 🌟<br><br>
+            
+            May this year be filled with endless love, beautiful moments, 
+            sweet surprises, and all your dreams coming true! ✨<br><br>
+            
+            Here's to another amazing year of your wonderful life! 🥳<br><br>
+            
+            <small style="color: #999;">💡 Hint: Click around to find hidden surprises!</small>
+        </div>
+        
+        <div class="btn-container">
+            <button class="btn" onclick="celebrateMore()">🎊 Celebrate! 🎊</button>
+            <button class="btn" onclick="sendLove()">💌 Send Love 💌</button>
+        </div>
+    </div>
+
+    <!-- Surprise Modal -->
+    <div class="surprise-modal" id="surpriseModal">
+        <div class="surprise-content">
+            <h2 id="surpriseTitle">🎉 Surprise! 🎉</h2>
+            <p id="surpriseText">You found a secret!</p>
+            <button class="close-btn" onclick="closeSurprise()">Close</button>
+        </div>
+    </div>
+
+    <!-- Hidden Love Notes -->
+    <div class="love-note" id="loveNote1"></div>
+
+    <script>
+        let clickCount = 0;
+        let secretsFound = 0;
+        const loveNotes = [
+            "💝 You are amazing in every way!",
+            "🌟 Your smile lights up the world!",
+            "💖 You deserve all the happiness!",
+            "✨ You are one in a million!",
+            "🌹 Your kindness is a gift to all!",
+            "💕 You make the world beautiful!",
+            "🎈 Age is just a number, you're timeless!",
+            "🦋 You inspire everyone around you!",
+            "🌺 Your heart is pure gold!",
+            "💫 You are a true blessing!"
+        ];
+
+        // Track clicks
+        document.addEventListener('click', function() {
+            clickCount++;
+            if (clickCount >= 5) {
+                document.getElementById('clickCounter').style.display = 'block';
+                document.getElementById('clickCounter').innerHTML = `💝 Love Clicks: ${clickCount}`;
+            }
+            
+            // Secret achievement at 23 clicks (her age!)
+            if (clickCount === 23) {
+                showSurprise("🎊 23 CLICKS! 🎊", "You clicked 23 times - just like your age! You're persistent and amazing! 💖✨");
+            }
+        });
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['❤️', '💕', '💖', '💗', '💝'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        // Create floating balloons
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.innerHTML = ['🎈', '🎊', '🎉', '🎁'][Math.floor(Math.random() * 4)];
+            balloon.style.left = Math.random() * 100 + '%';
+            balloon.style.animationDelay = Math.random() * 2 + 's';
+            balloon.style.animationDuration = (Math.random() * 3 + 6) + 's';
+            document.getElementById('balloonsContainer').appendChild(balloon);
+            
+            setTimeout(() => balloon.remove(), 10000);
+        }
+
+        // Create confetti
+        function createConfetti(x, y) {
+            const colors = ['#ff0080', '#ff8c00', '#ffd700', '#00ff00', '#00ffff', '#ff00ff'];
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = x + 'px';
+                confetti.style.top = y + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.animationDelay = (Math.random() * 0.3) + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Show surprise modal
+        function showSurprise(title, text) {
+            document.getElementById('surpriseTitle').innerHTML = title;
+            document.getElementById('surpriseText').innerHTML = text;
+            document.getElementById('surpriseModal').style.display = 'flex';
+            createConfetti(window.innerWidth / 2, window.innerHeight / 2);
+        }
+
+        function closeSurprise() {
+            document.getElementById('surpriseModal').style.display = 'none';
+        }
+
+        // Celebrate button
+        function celebrateMore() {
+            createConfetti(window.innerWidth / 2, window.innerHeight / 2);
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createHeart, i * 100);
+                setTimeout(createBalloon, i * 100);
+            }
+        }
+
+        // Send love button
+        function sendLove() {
+            showSurprise('💖 Love Sent! 💖', 'A thousand hearts are flying to Samlin Abi! May your day be filled with endless love! 🌹💕✨');
+            celebrateMore();
+        }
+
+        // Treasure box click
+        document.getElementById('treasureBox').addEventListener('click', function() {
+            secretsFound++;
+            const messages = [
+                "🎁 First Secret Found! 🎁|You're special because you never give up looking for magic! Keep clicking around! 💫",
+                "🌟 Secret #2! 🌟|Your curiosity is beautiful! Try clicking on your name next! 💝",
+                "💎 Secret #3! 💎|You've found 3 secrets! You're amazing at finding hidden treasures! Try the cake! 🎂",
+                "👑 Secret Master! 👑|Wow! You found me again! You're the queen of surprises! 💖"
+            ];
+            
+            const msg = messages[Math.min(secretsFound - 1, messages.length - 1)].split('|');
+            showSurprise(msg[0], msg[1]);
+        });
+
+        // Cake click
+        document.getElementById('cake').addEventListener('click', function() {
+            showSurprise('🎂 Make a Wish! 🎂', 'Close your eyes and make a birthday wish! May all your dreams come true this year! ✨🌟💫');
+            // Create candle effect
+            for (let i = 0; i < 23; i++) {
+                setTimeout(() => {
+                    createHeart();
+                }, i * 50);
+            }
+        });
+
+        // Name click
+        document.getElementById('nameElement').addEventListener('click', function() {
+            showSurprise('💕 Beautiful Name! 💕', 'Samlin Abi - A name as beautiful and unique as you are! You bring joy to everyone who knows you! 🌺');
+        });
+
+        // Random love notes appear
+        function showRandomLoveNote() {
+            const note = document.getElementById('loveNote1');
+            const randomNote = loveNotes[Math.floor(Math.random() * loveNotes.length)];
+            note.innerHTML = randomNote;
+            note.style.top = (Math.random() * 50 + 25) + '%';
+            note.style.right = '20px';
+            note.style.display = 'block';
+            
+            setTimeout(() => {
+                note.style.display = 'none';
+            }, 4000);
+        }
+
+        // Secret: Double click anywhere
+        let lastClickTime = 0;
+        document.addEventListener('click', function(e) {
+            const currentTime = new Date().getTime();
+            if (currentTime - lastClickTime < 300) {
+                createConfetti(e.clientX, e.clientY);
+                showRandomLoveNote();
+            }
+            lastClickTime = currentTime;
+        });
+
+        // Secret: Konami code (up up down down left right left right)
+        let konamiCode = [];
+        const konamiPattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'];
+        
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.key);
+            if (konamiCode.length > konamiPattern.length) {
+                konamiCode.shift();
+            }
+            
+            if (JSON.stringify(konamiCode) === JSON.stringify(konamiPattern)) {
+                showSurprise('🎮 SECRET UNLOCKED! 🎮', 'YOU FOUND THE ULTIMATE SECRET! You are a true champion! Here\'s a shower of love! 💖💖💖');
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        createHeart();
+                        createBalloon();
+                        createConfetti(Math.random() * window.innerWidth, Math.random() * window.innerHeight);
+                    }, i * 50);
+                }
+                konamiCode = [];
+            }
+        });
+
+        // Continuous hearts and balloons
+        setInterval(createHeart, 800);
+        setInterval(createBalloon, 1200);
+        setInterval(showRandomLoveNote, 15000);
+
+        // Initial celebration
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                celebrateMore();
+                showSurprise('🎉 WELCOME! 🎉', 'Happy Birthday & Valentine\'s Day, Samlin Abi! 💖 This page has hidden surprises just for you! Click around to find them all! 🎁✨');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
